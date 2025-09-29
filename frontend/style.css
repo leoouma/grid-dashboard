@@ -1,0 +1,7 @@
+/* style.css - styles for the dashboard frontend */
+body { height:100vh; overflow:hidden; font-family: Arial, sans-serif; }
+.sidebar { height:100vh; overflow:auto; background:#e9f7f2; }
+#map { height: 78vh; }
+.stat-panel { background:#dff0d8; padding:10px; border-radius:6px; }
+.panel-title { background:#f7bbff; padding:6px; margin-bottom:6px; border-radius:4px; }
+.list-item { cursor:pointer; padding:10px 12px; border-bottom:1px solid rgba(0,0,0,0.05); }

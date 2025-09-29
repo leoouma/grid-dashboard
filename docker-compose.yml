@@ -1,0 +1,54 @@
+# Docker Compose file to run PostGIS, GeoServer, Node API and a simple static nginx frontend.
+# Usage: docker-compose up -d
+version: '3.8'
+services:
+  db:
+    image: postgis/postgis:15-3.4
+    container_name: ketraco_db
+    environment:
+      - POSTGRES_DB=ketra_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./init-db:/docker-entrypoint-initdb.d # run init SQL on first start
+    ports:
+      - "5432:5432"
+
+  geoserver:
+    image: osgeo/geoserver:2.23.4
+    container_name: geoserver
+    environment:
+      - GEOSERVER_DATA_DIR=/opt/geoserver/data_dir
+    volumes:
+      - geoserver_data:/opt/geoserver/data_dir
+      - ./slds:/slds
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+  api:
+    build:
+      context: ./api
+    container_name: ketraco_api
+    env_file:
+      - ./api/.env
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+
+  frontend:
+    image: nginx:stable-alpine
+    container_name: ketraco_frontend
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+
+volumes:
+  db_data:
+  geoserver_data:

@@ -1,0 +1,95 @@
+<!--
+  KETRACO Dashboard Frontend - index.html
+  Loads CSS and JS from separate files (style.css, app.js)
+  The frontend consumes the Express API at /api (container network maps via docker-compose)
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KETRACO Grid Dashboard</title>
+
+  <!-- Bootstrap CSS from CDN (frontend container has internet or use local files) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <!-- MarkerCluster CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"/>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-primary bg-primary text-white">
+    <div class="container-fluid">
+      <span class="navbar-brand text-white">KETRACO Grid Dashboard</span>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Left sidebar -->
+      <div class="col-2 sidebar p-0">
+        <div class="p-2">
+          <input class="form-control mb-2" id="searchBox" placeholder="Search..." />
+          <div id="regionsList">
+            <div class="list-item" data-filter="all">All Kenya</div>
+            <div class="list-item" data-filter="nairobi">Nairobi</div>
+            <div class="list-item" data-filter="coast">Coast</div>
+            <div class="list-item" data-filter="rift">Rift Valley</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div class="col-7 p-2">
+        <div id="map" class="border"></div>
+        <div class="mt-1 d-flex justify-content-between small text-muted">
+          <div>Map data: OpenStreetMap | Powered by Leaflet</div>
+          <div id="mapStatus">Ready</div>
+        </div>
+      </div>
+
+      <!-- Right panels -->
+      <div class="col-3 p-2">
+        <div class="panel-title">Overview</div>
+        <div class="stat-panel mb-2">
+          <div class="d-flex align-items-center">
+            <div class="me-auto">
+              <h5>Lines (km)</h5>
+              <h2 id="linesLength">—</h2>
+            </div>
+            <div>
+              <small>Total</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-panel mb-2">
+          <div><strong>Towers:</strong> <span id="towersCount">—</span></div>
+          <div><strong>Substations:</strong> <span id="subsCount">—</span></div>
+          <div><strong>Corridors:</strong> <span id="corrCount">—</span></div>
+        </div>
+
+        <div class="panel-title">Voltage distribution</div>
+        <canvas id="voltageChart" width="300" height="200"></canvas>
+
+        <div class="panel-title mt-2">Common Designations</div>
+        <canvas id="designationChart" width="300" height="200"></canvas>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- JS libraries -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+
+  <!-- App JS -->
+  <script src="app.js"></script>
+</body>
+</html>
